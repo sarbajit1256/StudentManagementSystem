@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Students - SVPS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1ec3cf, #ef4147);
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            text-shadow: 2px 2px 5px rgba(2, 2, 255, 0.7), 0 0 8px rgba(37, 90, 143, 0.6);
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+            font-size: 2.5rem;
+        }
+
+        .filter-box {
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        .filter-box select {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: none;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin: 0 auto;
+            width: 95%;
+            background-color: #4f57ed;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            color: white;
+            min-width: 900px;
+        }
+
+        th, td {
+            border: 1.5px solid #e61212;
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #9927db;
+            color: white;
+        }
+
+        tr {
+            background-color: #4f57ed;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #fff;
+            background-color: #4f57ed;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .filter-box {
+                margin-bottom: 15px;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .filter-box select {
+                width: 80%;
+                font-size: 0.95rem;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+
+            table {
+                min-width: unset;
+                width: 100%;
+            }
+        }
+
+        label {
+            display: block;
+            font-size: 1rem;
+        }
+
+        input, select {
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #15dad4;
+            border-radius: 6px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #b625b6;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border: 1px solid #0ff;
+            box-shadow: 0 0 8px #0ff;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #4cb1f1;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📋 Student Records</h1>
+
+<div class="filter-box">
+    <label for="classSelect">Select Class: </label>
+    <select id="classSelect">
+        <option value="">All</option>
+        <option value="Class 1">Class 1</option>
+        <option value="Class 2">Class 2</option>
+        <option value="Class 3">Class 3</option>
+        <option value="Class 4">Class 4</option>
+        <option value="Class 5">Class 5</option>
+        <option value="Class 6">Class 6</option>
+        <option value="Class 7">Class 7</option>
+    </select>
+</div>
+
+<div class="table-container">
+    <table id="studentTable">
+        <thead>
+        <tr>
+            <th>Class</th>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Aadhaar No</th>
+            <th>Father's Name</th>
+            <th>Mother's Name</th>
+            <th>Phone</th>
+            <th>Admission Date</th>
+        </tr>
+        </thead>
+        <tbody id="tableBody">
+        <!-- JS will populate student data here -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function fetchStudents(std = "") {
+        const url = std ? `GetStudentsServlet?std=${encodeURIComponent(std)}` : "GetStudentsServlet";
+
+        fetch(url)
+            .then(response => {
+                if (!response.ok) throw new Error("Network error");
+                return response.json();
+            })
+            .then(data => renderTable(data))
+            .catch(error => {
+                console.error("Error:", error);
+                document.getElementById("tableBody").innerHTML =
+                    "<tr><td colspan='8' class='no-data'>Error fetching student data.</td></tr>";
+            });
+    }
+
+    function renderTable(students) {
+        const tableBody = document.getElementById("tableBody");
+        tableBody.innerHTML = "";
+
+        if (students.length === 0) {
+            tableBody.innerHTML =
+                "<tr><td colspan='8' class='no-data'>No student records found.</td></tr>";
+            return;
+        }
+
+        students.forEach(s => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${s.std}</td>
+                <td>${s.rollNo}</td>
+                <td>${s.name}</td>
+                <td>${s.aadhaarNo}</td>
+                <td>${s.fatherName}</td>
+                <td>${s.motherName}</td>
+                <td>${s.phone}</td>
+                <td>${s.admissionDate}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    document.getElementById("classSelect").addEventListener("change", function () {
+        const selectedClass = this.value;
+        fetchStudents(selectedClass);
+    });
+
+    // Initial fetch on load
+    fetchStudents();
+</script>
+
+</body>
+</html>
+

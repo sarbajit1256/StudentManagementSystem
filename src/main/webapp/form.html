@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body>
+
+  <h1>Student Management System</h1>
+
+  <form action="StudentServlet" method="post" id="studentForm">
+    <!-- Add / Update Section -->
+    <label>Class:
+      <select name="std" id="std">
+        <option value="">-- Select Class --</option>
+        <option value="Class 1">Class 1</option>
+        <option value="Class 2">Class 2</option>
+        <option value="Class 3">Class 3</option>
+        <option value="Class 4">Class 4</option>
+        <option value="Class 5">Class 5</option>
+        <option value="Class 6">Class 6</option>
+        <option value="Class 7">Class 7</option>
+      </select>
+    </label>
+
+    <label>Roll No:
+      <input type="number" name="roll_no" id="roll_no"/>
+    </label>
+
+    <label>Name:
+      <input type="text" name="name" id="name" />
+    </label>
+
+    <label>Phone:
+      <input type="text" name="phone" id="phone" pattern="\d{10}" title="10-digit phone number" />
+    </label>
+
+    <label>Admission Date:
+      <input type="date" name="admission_date" id="admission_date" />
+    </label>
+    
+    <label>Aadhaar No:
+      <input type="number" name="aadhaar_no" id="aadhaar_no" pattern="\d{12}" title="12-digit Aadhaar number"/>
+    </label>
+
+    <label>Father's Name:
+     <input type="text" name="father_name" id="father_name" />
+    </label>
+
+    <label>Mother's Name:
+      <input type="text" name="mother_name" id="mother_name"/>
+    </label>
+
+    <div>
+      <button type="submit" name="action" value="add" id="addBtn">Add</button>
+      <button type="submit" name="action" value="update" id="updateBtn">Update</button>
+    </div>
+    
+    <input type="hidden" name="original_std" id="original_std">
+    <input type="hidden" name="original_roll_no" id="original_roll_no">
+    
+
+    <!-- Delete Section -->
+    <h3 style="margin-top: 25px;">Delete Student</h3>
+
+    <label>Class:
+      <select name="delete_std" id="delete_std">
+        <option value="">-- Select Class --</option>
+        <option value="Class 1">Class 1</option>
+        <option value="Class 2">Class 2</option>
+        <option value="Class 3">Class 3</option>
+        <option value="Class 4">Class 4</option>
+        <option value="Class 5">Class 5</option>
+        <option value="Class 6">Class 6</option>
+        <option value="Class 7">Class 7</option>
+      </select>
+    </label>
+
+    <label>Roll No:
+      <input type="number" name="delete_roll_no" id="delete_roll_no" />
+    </label>
+
+    <button type="submit" name="action" value="delete" id="deleteBtn">Delete</button>
+  </form>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

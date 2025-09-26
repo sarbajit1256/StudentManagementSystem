@@ -1,0 +1,136 @@
+@charset "UTF-8";
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page Background */
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background-image: url('img.jpg'); /* Replace with actual path */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  padding: 20px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Header Styling */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  text-shadow:
+    0 0 5px #ff00cc,
+    0 0 10px #ff00cc,
+    0 0 20px #ff66e5,
+    0 0 30px #ff99ff;
+}
+
+/* Form Card */
+form {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 255, 255, 0.4);
+  box-shadow: 
+    0 0 15px rgba(0, 255, 255, 0.6),
+    0 0 30px rgba(0, 255, 255, 0.4);
+  width: 90%;
+  max-width: 500px;
+  margin: 0 auto 30px;
+  color: #0e8ef7;
+}
+
+/* Labels */
+label {
+  display: block;
+  margin: 10px 0 5px;
+  font-size: 1rem;
+}
+
+/* Inputs & Selects */
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #15dad4;
+  border-radius: 6px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #b625b6;
+  transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border: 1px solid #0ff;
+  box-shadow: 0 0 8px #0ff;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #4cb1f1;
+}
+
+/* Buttons */
+button {
+  padding: 10px 20px;
+  background: linear-gradient(45deg, #00f260, #0575e6);
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 242, 96, 0.5);
+  margin-top: 15px;
+  margin-right: 10px;
+}
+
+button:hover {
+  background: linear-gradient(45deg, #fc466b, #3f5efb);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(63, 95, 251, 0.5);
+}
+
+/* Responsive: Mobile First */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+  }
+
+  form {
+    padding: 15px;
+    width: 95%;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
+
+  input,
+  select {
+    font-size: 0.95rem;
+    padding: 8px;
+  }
+
+  button {
+    width: 100%;
+    margin: 10px 0 0;
+  }
+}
+
+
